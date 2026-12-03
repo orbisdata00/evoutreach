@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SOCIAL } from '../social'
 import logo_footer from '../assets/logo-footer.webp'
 
 export default function Footer() {
@@ -26,9 +27,23 @@ export default function Footer() {
               <h4>Company</h4>
               <ul>
                 <li><Link to="/insights">Insights</Link></li>
+                <li><Link to="/blogs">Blogs</Link></li>
                 <li><Link to="/about">About</Link></li>
                 <li><Link to="/contact">Contact</Link></li>
                 <li><span className="mono" style={{ fontSize: ".85rem", color: "var(--on-band-muted)" }}>evoutreach.com</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Follow us</h4>
+              <ul className="social">
+                {SOCIAL.map((x) => (
+                  <li key={x.name}>
+                    <a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={'EVOutreach on ' + x.name}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" fill={x.stroke ? 'none' : 'currentColor'} stroke={x.stroke ? 'currentColor' : 'none'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={x.path} /></svg>
+                      {x.name}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

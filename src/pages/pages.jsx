@@ -8,6 +8,7 @@ import HowItWorks from '../components/HowItWorks'
 import UseCases from '../components/UseCases'
 import Trust from '../components/Trust'
 import Insights from '../components/Insights'
+import Blogs from '../components/Blogs'
 import About from '../components/About'
 import Contact from '../components/Contact'
 
@@ -25,6 +26,7 @@ export const ROUTES = [
   { path: '/services', title: 'Services | EVOutreach', element: page(Services) },
   { path: '/how-it-works', title: 'How it works | EVOutreach', element: page(HowItWorks, Trust) },
   { path: '/insights', title: 'Insights | EVOutreach', element: page(Insights) },
+  { path: '/blogs', title: 'Blogs | EVOutreach', element: page(Blogs) },
   { path: '/about', title: 'About | EVOutreach', element: page(About) },
   { path: '/contact', title: 'Contact | EVOutreach', element: page(Contact) },
 ]

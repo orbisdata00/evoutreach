@@ -20,6 +20,7 @@ export default function Header() {
             <Link to="/services">Services</Link>
             <Link to="/how-it-works">How it works</Link>
             <Link to="/insights">Insights</Link>
+            <Link to="/blogs">Blogs</Link>
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
             <Link className="btn btn-primary head-cta" to="/contact" data-intent="site" onClick={() => setIntent("site")}>Submit a Location</Link>
