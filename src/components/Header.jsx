@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo_mark from '../assets/logo-mark.webp'
+import logo_footer from '../assets/logo-footer.webp'
 import { useState } from 'react'
 import { useIntent } from '../intent'
 
@@ -10,7 +10,7 @@ export default function Header() {
     <>
       <header className="site-head">
         <div className="wrap head-in">
-          <Link className="brand" to="/" aria-label="EVOutreach home"><span className="mark"><img src={logo_mark} alt="" width="42" height="42" /></span><span className="brand-name"><b>EV</b>Outreach</span></Link>
+          <Link className="brand" to="/" aria-label="EVOutreach home"><img className="brand-logo" src={logo_footer} alt="EVOutreach. Clean energy. Electric future." width="50" height="52" /></Link>
           <button className="menu-btn" id="menuBtn" aria-expanded={open} onClick={() => setOpen((o) => !o)} aria-controls="mainNav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
   <path d="M4 7h16M4 12h16M4 17h16" />
 </svg></button>
