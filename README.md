@@ -1,6 +1,6 @@
 # EVOutreach (React + Vite)
 
-Direct React port of `EVOutreach-logo-theme.html`. Markup, CSS and behaviour are unchanged.
+Multi-page React port of the EVOutreach site (React Router, hash routes: `/#/about`, `/#/contact`, ...). Markup, CSS and effects are unchanged.
 
     npm install
     npm run dev       # local dev server

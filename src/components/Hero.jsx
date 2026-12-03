@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useIntent } from '../intent'
 
 export default function Hero() {
@@ -13,10 +14,10 @@ export default function Hero() {
               <h1>The right location <em>changes everything.</em></h1>
               <p className="lead">Discover, evaluate and develop better EV charging opportunities with location intelligence and an ecosystem of execution partners.</p>
               <div className="cta-row on-band">
-                <a className="btn btn-primary" href="#product">Explore Location for EV Charger <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <Link className="btn btn-primary" to="/location-for-ev-charger">Explore Location for EV Charger <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
   <path d="M3 8h10M9 4l4 4-4 4" />
-</svg></a>
-                <a className="btn btn-ghost" href="#contact" data-intent="invest" onClick={() => setIntent("invest")}>Partner with EVOutreach</a>
+</svg></Link>
+                <Link className="btn btn-ghost" to="/contact" data-intent="invest" onClick={() => setIntent("invest")}>Partner with EVOutreach</Link>
               </div>
               <p className="hero-meta">Connecting Capital. Infrastructure. Mobility.</p>
             </div>

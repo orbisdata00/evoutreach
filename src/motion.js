@@ -1,8 +1,10 @@
-// Scroll / reveal / stacked-section effects (ported verbatim from the HTML version).
+// Scroll / reveal / stacked-section effects (ported from the HTML version).
+// Returns a cleanup function so it can be re-run on every route change.
 export function initMotion(){
+var cleanups=[];
 (function(){
   var d=document,root=d.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var bar=d.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
+  var bar=d.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);cleanups.push(function(){bar.remove()});
   var head=d.querySelector('.site-head'),hero=d.querySelector('.hero'),mc=d.querySelector('.map-card'),ticking=false;
   function onScroll(){
     var y=scrollY,max=root.scrollHeight-innerHeight;
@@ -15,7 +17,8 @@ export function initMotion(){
     }
     ticking=false;
   }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  function sc1(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}}
+  addEventListener('scroll',sc1,{passive:true});cleanups.push(function(){removeEventListener('scroll',sc1)});
   onScroll();
   if(reduce||!('IntersectionObserver' in window))return;
   root.classList.add('js');
@@ -51,7 +54,7 @@ export function initMotion(){
       var nn=e.matches('.stat')?[e.querySelector('.n')]:e.querySelectorAll('.stat .n');Array.prototype.forEach.call(nn,count);
     });
   },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  d.querySelectorAll('.rv,.bars-h,.map-card,.score').forEach(function(e){io.observe(e)});
+  d.querySelectorAll('.rv,.bars-h,.map-card,.score').forEach(function(e){io.observe(e)});cleanups.push(function(){io.disconnect()});
   // pre-count: stats start at 0 only once observed, so set display now to avoid flash
 })();
 
@@ -69,7 +72,7 @@ export function initMotion(){
   function dim(){
     var vh=innerHeight;tk=false;
     for(var i=0;i<secs.length;i++){
-      var n=secs[i+1]||document.getElementById('contact'),v=0;
+      var n=secs[i+1],v=0;
       if(n){var t=n.getBoundingClientRect().top;if(t<vh)v=Math.max(0,Math.min(1,1-t/vh))*.45}
       v=Math.round(v*100)/100;
       if(secs[i]._d!==v){secs[i]._d=v;secs[i].style.setProperty('--dim',v)}
@@ -81,11 +84,19 @@ export function initMotion(){
     else if(on){layout();dim()}
   }
   function later(){clearTimeout(lt);lt=setTimeout(function(){if(on){layout();dim()}},120)}
+  function sc2(){if(on&&!tk){tk=true;requestAnimationFrame(dim)}}
   mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync);
   addEventListener('resize',later);addEventListener('load',sync);
-  addEventListener('scroll',function(){if(on&&!tk){tk=true;requestAnimationFrame(dim)}},{passive:true});
+  addEventListener('scroll',sc2,{passive:true});
   sync();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
-  if(window.ResizeObserver){var ro=new ResizeObserver(later);secs.forEach(function(s){ro.observe(s)})}
+  var ro;if(window.ResizeObserver){ro=new ResizeObserver(later);secs.forEach(function(s){ro.observe(s)})}
+  cleanups.push(function(){
+    clearTimeout(lt);on=false;root.classList.remove('stack');
+    mq.removeEventListener?mq.removeEventListener('change',sync):mq.removeListener(sync);
+    removeEventListener('resize',later);removeEventListener('load',sync);removeEventListener('scroll',sc2);
+    if(ro)ro.disconnect();
+  });
 })();
+return function(){cleanups.forEach(function(f){f()})};
 }

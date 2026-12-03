@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import logo_footer from '../assets/logo-footer.webp'
 
 export default function Footer() {
@@ -15,18 +16,18 @@ export default function Footer() {
             <div>
               <h4>Explore</h4>
               <ul>
-                <li><a href="#product">Location for EV Charger</a></li>
-                <li><a href="#solutions">Solutions</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#how">How it works</a></li>
+                <li><Link to="/location-for-ev-charger">Location for EV Charger</Link></li>
+                <li><Link to="/solutions">Solutions</Link></li>
+                <li><Link to="/services">Services</Link></li>
+                <li><Link to="/how-it-works">How it works</Link></li>
               </ul>
             </div>
             <div>
               <h4>Company</h4>
               <ul>
-                <li><a href="#insights">Insights</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><Link to="/insights">Insights</Link></li>
+                <li><Link to="/about">About</Link></li>
+                <li><Link to="/contact">Contact</Link></li>
                 <li><span className="mono" style={{ fontSize: ".85rem", color: "var(--on-band-muted)" }}>evoutreach.com</span></li>
               </ul>
             </div>

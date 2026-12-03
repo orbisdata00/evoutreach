@@ -1,0 +1,30 @@
+import Hero from '../components/Hero'
+import Market from '../components/Market'
+import Flagship from '../components/Flagship'
+import Solve from '../components/Solve'
+import Solutions from '../components/Solutions'
+import Services from '../components/Services'
+import HowItWorks from '../components/HowItWorks'
+import UseCases from '../components/UseCases'
+import Trust from '../components/Trust'
+import Insights from '../components/Insights'
+import About from '../components/About'
+import Contact from '../components/Contact'
+
+// Each page is a <main id="top"> of the same section components used on the single page.
+const page = (...sections) => () => (
+  <main id="top">
+    {sections.map((S, i) => <S key={i} />)}
+  </main>
+)
+
+export const ROUTES = [
+  { path: '/', title: 'EVOutreach', element: page(Hero, Market, Solutions) },
+  { path: '/location-for-ev-charger', title: 'Location for EV Charger | EVOutreach', element: page(Flagship, Solve) },
+  { path: '/solutions', title: 'Solutions | EVOutreach', element: page(Solutions, UseCases) },
+  { path: '/services', title: 'Services | EVOutreach', element: page(Services) },
+  { path: '/how-it-works', title: 'How it works | EVOutreach', element: page(HowItWorks, Trust) },
+  { path: '/insights', title: 'Insights | EVOutreach', element: page(Insights) },
+  { path: '/about', title: 'About | EVOutreach', element: page(About) },
+  { path: '/contact', title: 'Contact | EVOutreach', element: page(Contact) },
+]

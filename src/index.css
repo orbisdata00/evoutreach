@@ -363,3 +363,6 @@ footer{background:var(--band);color:var(--on-band);padding-block:56px 40px;borde
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card.link{transition:none}}
 #root{display:contents}
+/* contact page: the contact block is the first section, so no overlap styling */
+html.stack main#top>#contact:first-child{border-radius:0;box-shadow:none}
+html.stack main#top>#contact:first-child::before{display:none}
