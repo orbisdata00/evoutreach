@@ -2,8 +2,6 @@ import { BLOGS } from '../blogs'
 import { SOCIAL } from '../social'
 
 const linkedin = SOCIAL.find((x) => x.name === 'LinkedIn').url
-const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-
 export default function Blogs() {
   return (
     <>
@@ -16,14 +14,28 @@ export default function Blogs() {
             <p className="lead">Posts and perspectives on EV charging infrastructure, shared first on our LinkedIn page.</p>
           </div>
           {BLOGS.length ? (
-            <div className="blogs">
-              {BLOGS.map((b) => (
-                <article className="post" key={b.url}>
-                  {b.image && <img src={b.image} alt="" loading="lazy" />}
-                  <span>{fmt(b.date)}</span>
+            <div className="blog-list">
+              {BLOGS.map((b, index) => (
+                <article className="post blog-article" key={b.title}>
+                  <span className="blog-number">Article {index + 1}</span>
                   <h3>{b.title}</h3>
-                  <p>{b.excerpt}</p>
-                  <a href={b.url} target="_blank" rel="noopener noreferrer">Read on LinkedIn <span aria-hidden="true">→</span></a>
+                  <p className="blog-intro">{b.excerpt}</p>
+                  {b.sections.map((section) => (
+                    <div className="blog-section" key={section.heading}>
+                      <h4>{section.heading}</h4>
+                      {section.paragraphs.map((paragraph, paragraphIndex) => (
+                        <p key={paragraphIndex}>{paragraph}</p>
+                      ))}
+                      {section.bullets && (
+                        <ul>
+                          {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                        </ul>
+                      )}
+                      {section.closing && <p className="blog-closing">{section.closing}</p>}
+                      {section.cta && <p className="blog-cta">{section.cta}</p>}
+                    </div>
+                  ))}
+                  <a href={b.url} target="_blank" rel="noopener noreferrer">Follow EVOutreach on LinkedIn <span aria-hidden="true">→</span></a>
                 </article>
               ))}
             </div>

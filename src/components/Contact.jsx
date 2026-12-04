@@ -58,6 +58,11 @@ export default function Contact() {
             <p className="eyebrow">Partner / contact</p>
             <h2>The future of EV infrastructure will be built on better decisions.</h2>
             <p className="lead">Choose what brings you here and we will route your enquiry to the right team.</p>
+            <p className="lead contact-details">
+              <a href="tel:+919711151358">+91 9711151358</a>
+              <span aria-hidden="true"> · </span>
+              <a href="mailto:evoutreach.tbo@gmail.com">evoutreach.tbo@gmail.com</a>
+            </p>
           </div>
           <div className="intents" role="tablist" aria-label="Choose your intent">
             {TABS.map(([k, label]) => (

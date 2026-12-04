@@ -85,7 +85,6 @@ export default function Hero() {
                   <ellipse cx="262" cy="263" rx="44" ry="15" opacity=".35" />
                 </g>
               </svg>
-              <span className="map-tag">Concept preview · product in development</span>
               <div className="profile">
                 <div className="ring" style={{ '--p': "78" }}>
                   <span>78</span>

@@ -17,7 +17,6 @@ export default function Flagship() {
               <p className="eyebrow">Flagship product</p>
               <h2>Location <span>for EV Charger</span></h2>
               <p className="lead">A location intelligence platform that helps investors, property owners, charging operators and businesses identify and assess potential EV charging locations. Find. Evaluate. Match. Build.</p>
-              <span className="badge">Product in development</span>
             </div>
           </div>
           <div className="flag-grid">

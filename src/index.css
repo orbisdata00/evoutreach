@@ -47,22 +47,14 @@ html.js .map-card.in #pins>g:nth-child(5){transition-delay:1.3s}
   .map-card svg ellipse{animation:none!important}.progress{display:none}
 }
 
-/* ===== Stacked sections: each section slides over the previous one ===== */
-html.stack{scroll-behavior:auto}
-html.stack main#top>*{position:sticky;top:var(--st,68px);z-index:var(--z,1);transform:translateZ(0);backface-visibility:hidden}
-html.stack main#top>*::after{content:"";position:absolute;inset:0;background:#031526;opacity:var(--dim,0);pointer-events:none;z-index:9;will-change:opacity}
-html.stack main#top>section{background:var(--bg)}
-html.stack main#top>*:not(:first-child){border-radius:28px 28px 0 0}
-html.stack main#top>*:not(:first-child)::after{border-radius:inherit}
-html.stack main#top>*:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:-44px;height:44px;background:linear-gradient(to top,rgba(3,21,38,.28),rgba(3,21,38,0));pointer-events:none;z-index:-1}
-html.stack #contact{position:relative;z-index:30;border-radius:28px 28px 0 0}
+/* Static page: sections flow normally with no stacking or dimming overlays. */
 .site-head{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 html,body{overflow-x:clip}
 @media (max-width:899px){html.js .rv.rv-l,html.js .rv.rv-r{transform:translate3d(0,28px,0)}html.js .rv.rv-l.in,html.js .rv.rv-r.in{transform:none}html.js .hero .map-card{transform:translate3d(0,24px,0)}}
 .use .u .pic{display:block;width:100%;height:auto;border-radius:10px;background:#E3F0E2;margin-bottom:8px}
 .scene-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}.scene{display:block;width:100%;height:auto}
 /* alternate sections: white / tint */
-#market,#solve,#services,#usecases,#insights,html.stack main#top>#market,html.stack main#top>#solve,html.stack main#top>#services,html.stack main#top>#usecases,html.stack main#top>#insights{background:#FFFFFF}
+#market,#solve,#services,#usecases,#insights{background:#FFFFFF}
 .alt.band{background:#EAF3E8}
 #market .chart,#market .stat,#solve .factor,#services .card,#usecases .u,#insights .i{background:var(--bg)}
 #solve .factor li{background:#fff}
@@ -122,7 +114,7 @@ section{padding-block:clamp(56px,8vw,104px)}
 .on-band .btn-ghost:hover{border-color:var(--on-band)}
 
 /* header */
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.site-head{position:relative;z-index:1;background:var(--surface);border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;gap:20px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .brand .mark{width:42px;height:42px;background:var(--chip);border-radius:12px;padding:3px;display:grid;place-items:center}
@@ -304,7 +296,7 @@ nav.main a.btn-primary:hover{background:var(--green-ink)}
 /* contact */
 .contact{background:var(--band);color:var(--on-band)}
 .contact .eyebrow{color:var(--lime)}.contact .eyebrow::before{background:var(--lime)}
-.contact .lead{color:var(--on-band-muted)}
+.contact .lead{color:var(--on-band-muted)}.contact-details{display:flex;flex-wrap:wrap;gap:6px 10px}.contact-details a{color:var(--on-band);text-decoration:none}.contact-details a:hover{text-decoration:underline}
 .intents{display:flex;flex-wrap:wrap;gap:10px;margin-block:30px 24px}
 .intent{font:500 .92rem var(--f-body);color:var(--on-band);background:transparent;border:1.5px solid var(--band-line);border-radius:999px;padding:.7rem 1.1rem;cursor:pointer}
 .intent:hover{border-color:var(--on-band-muted)}
@@ -363,13 +355,11 @@ footer{background:var(--band);color:var(--on-band);padding-block:56px 40px;borde
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card.link{transition:none}}
 #root{display:contents}
-/* contact page: the contact block is the first section, so no overlap styling */
-html.stack main#top>#contact:first-child{border-radius:0;box-shadow:none}
-html.stack main#top>#contact:first-child::before{display:none}
+/* contact page: the contact block is the first section */
 .brand .brand-logo{display:block;height:78px;width:auto;margin:5px 0}
 @media (max-width:520px){.brand .brand-logo{height:62px;margin:3px 0}}
 .foot .social a{display:inline-flex;align-items:center;gap:10px}.foot .social svg{width:18px;height:18px;flex:none}
-#blogs{background:#FFFFFF}html.stack main#top>#blogs{background:#FFFFFF}
+#blogs{background:#FFFFFF}
 .blogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .post{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
 .post img{width:100%;height:auto;border-radius:12px;display:block}
@@ -379,3 +369,4 @@ html.stack main#top>#contact:first-child::before{display:none}
 .post.empty{max-width:560px;justify-items:start}
 @media (max-width:900px){.blogs{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.blogs{grid-template-columns:1fr}}
+.blog-list{display:grid;gap:24px}.blog-article{display:block;max-width:900px;width:100%;margin-inline:auto;align-content:initial}.blog-article h3{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:8px 0 12px}.blog-article .blog-intro{font-size:1.08rem;color:var(--ink);margin-bottom:26px}.blog-section{margin-top:24px}.blog-section h4{font-size:1.12rem;margin:0 0 8px}.blog-section p{margin:0 0 12px}.blog-section ul{margin:8px 0 16px;padding-left:22px}.blog-section li{margin:4px 0}.blog-closing{font-weight:600}.blog-cta{font-weight:700;color:var(--green-ink)}

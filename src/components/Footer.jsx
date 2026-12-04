@@ -30,7 +30,8 @@ export default function Footer() {
                 <li><Link to="/blogs">Blogs</Link></li>
                 <li><Link to="/about">About</Link></li>
                 <li><Link to="/contact">Contact</Link></li>
-                <li><span className="mono" style={{ fontSize: ".85rem", color: "var(--on-band-muted)" }}>evoutreach.com</span></li>
+                <li><a className="mono" href="tel:+919711151358" style={{ fontSize: ".85rem" }}>+91 9711151358</a></li>
+                <li><a className="mono" href="mailto:evoutreach.tbo@gmail.com" style={{ fontSize: ".85rem", overflowWrap: "anywhere" }}>evoutreach.tbo@gmail.com</a></li>
               </ul>
             </div>
             <div>
@@ -48,8 +49,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal">
-            <p><b>Important.</b> EVOutreach does not guarantee site approvals, grid capacity, utilisation, project returns or deployment timelines. Technical, legal, electrical and regulatory work must be undertaken by appropriately qualified parties. Product data must disclose source, freshness, confidence and rights.</p>
-            <p>Market figures: IBEF (May 2026) and PIB / BHEL (Aug 2026), rounded industry totals. Location for EV Charger is in development; previews on this site are concepts. © 2026 EVOutreach.</p>
+            <p>© 2026 Auxilio Ventures Pvt. Ltd. All rights reserved.</p>
           </div>
         </div>
       </footer>
