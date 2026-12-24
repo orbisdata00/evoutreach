@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { SOCIAL } from '../social'
 import logo_footer from '../assets/logo-footer.webp'
+import { COMPANY } from '../legal/company'
+import { useConsent } from '../consent/ConsentContext'
 
 export default function Footer() {
+  const { openPanel } = useConsent()
   return (
     <>
       <footer className="band">
@@ -15,7 +18,7 @@ export default function Footer() {
               <p>Connecting Capital. Infrastructure. Mobility. The growth, aggregation and location intelligence partner for India's electric mobility ecosystem.</p>
             </div>
             <div>
-              <h4>Explore</h4>
+              <h2>Explore</h2>
               <ul>
                 <li><Link to="/location-for-ev-charger">Location for EV Charger</Link></li>
                 <li><Link to="/solutions">Solutions</Link></li>
@@ -24,18 +27,29 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4>Company</h4>
+              <h2>Company</h2>
               <ul>
                 <li><Link to="/insights">Insights</Link></li>
                 <li><Link to="/blogs">Blogs</Link></li>
                 <li><Link to="/about">About</Link></li>
                 <li><Link to="/contact">Contact</Link></li>
                 <li><a className="mono" href="tel:+919711151358" style={{ fontSize: ".85rem" }}>+91 9711151358</a></li>
-                <li><a className="mono" href="mailto:evoutreach.tbo@gmail.com" style={{ fontSize: ".85rem", overflowWrap: "anywhere" }}>evoutreach.tbo@gmail.com</a></li>
+                <li><a className="mono nowrap" href="mailto:evoutreach.tbo@gmail.com" style={{ fontSize: ".85rem" }}>evoutreach.tbo@gmail.com</a></li>
               </ul>
             </div>
             <div>
-              <h4>Follow us</h4>
+              <h2>Legal</h2>
+              <ul>
+                <li><Link to="/legal">Legal &amp; Compliance</Link></li>
+                <li><Link to="/legal/privacy-policy">Privacy Policy</Link></li>
+                <li><Link to="/legal/terms-and-conditions">Terms &amp; Conditions</Link></li>
+                <li><Link to="/legal/cookie-policy">Cookie Policy</Link></li>
+                <li><Link to="/legal/grievance-redressal">Grievance Redressal</Link></li>
+                <li><button type="button" className="link-btn" onClick={openPanel} aria-haspopup="dialog">Cookie Settings</button></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Follow us</h2>
               <ul className="social">
                 {SOCIAL.map((x) => (
                   <li key={x.name}>
@@ -49,6 +63,8 @@ export default function Footer() {
             </div>
           </div>
           <div className="legal">
+            <p>{COMPANY.brand} is a business brand operated by {COMPANY.legalName}.</p>
+            <p>CIN: {COMPANY.cin} · Registered office: {COMPANY.registeredOffice}</p>
             <p>© 2026 Auxilio Ventures Pvt. Ltd. All rights reserved.</p>
           </div>
         </div>

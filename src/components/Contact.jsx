@@ -1,7 +1,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useIntent } from '../intent'
-import { FORMS } from '../formData'
+import { Link } from 'react-router-dom'
+import { FORMS, FORM_NOTICES, SITE_SUBMISSION_FORMS } from '../formData'
 
 const TABS = [
   ['site', 'I have a site'],
@@ -38,7 +39,7 @@ export default function Contact() {
       setStatus({ cls: 'status ok', text: 'Form is complete. This preview does not send data yet; connect it to your CRM before launch.' })
       return
     }
-    const data = { intent }
+    const data = { intent, consent_wording_version: FORM_NOTICES.version }
     Array.prototype.slice.call(formRef.current.querySelectorAll('input,select')).forEach((el) => {
       data[el.id.replace('f-' + intent + '-', '')] = el.type === 'checkbox' ? el.checked : el.value
     })
@@ -97,6 +98,22 @@ export default function Contact() {
                   </div>
                 )
               })}
+              {SITE_SUBMISSION_FORMS.includes(intent) && (
+                <div className="fld full">
+                  <p className="form-note" id={'f-' + intent + '-share-note'}>{FORM_NOTICES.shareNotice}</p>
+                  <label className="check" htmlFor={'f-' + intent + '-share_partners'}>
+                    <input type="checkbox" id={'f-' + intent + '-share_partners'} aria-describedby={'f-' + intent + '-share-note'} />
+                    <span>{FORM_NOTICES.share}</span>
+                  </label>
+                </div>
+              )}
+              <div className="fld full">
+                <label className="check" htmlFor={'f-' + intent + '-marketing'}>
+                  <input type="checkbox" id={'f-' + intent + '-marketing'} />
+                  <span>{FORM_NOTICES.marketing}</span>
+                </label>
+              </div>
+              <p className="form-note full">{FORM_NOTICES.privacy} <Link to="/legal/privacy-policy">Privacy Policy</Link>.</p>
               <div className="f-foot">
                 <button className="btn btn-primary" type="submit">Send enquiry</button>
                 <p className={status.cls} id="st" role="status">{status.text}</p>
