@@ -13,7 +13,9 @@ import About from '../components/About'
 import Contact from '../components/Contact'
 import LegalHub from '../legal/LegalHub'
 import LegalPage from '../legal/LegalPage'
-import { POLICIES, policyPath } from '../legal/policies'
+import { Navigate } from 'react-router-dom'
+import LegalCombined from '../legal/LegalCombined'
+import { COMBINED, POLICIES, combinedHref, policyPath } from '../legal/policies'
 
 // Each page is a <main id="top"> of the same section components used on the single page.
 const page = (...sections) => () => (
@@ -34,10 +36,18 @@ export const ROUTES = [
   { path: '/contact', title: 'Contact | EVOutreach', element: page(Contact) },
   { path: '/legal', title: 'Legal & Compliance | EVOutreach', element: LegalHub,
     description: 'Legal and compliance information for EVOutreach, a business brand of Auxilio Ventures Private Limited: privacy, terms, disclaimers and corporate details.' },
-  ...POLICIES.map((p) => ({
+  ...POLICIES.filter((p) => !p.combined).map((p) => ({
     path: policyPath(p.slug),
     title: p.title + ' | EVOutreach',
     description: p.description,
     element: () => <LegalPage slug={p.slug} />,
+  })),
+  { path: COMBINED.path, title: COMBINED.title + ' | EVOutreach', description: COMBINED.description, element: LegalCombined },
+  // The eight policies on the combined page keep their old addresses as redirects to their section.
+  ...POLICIES.filter((p) => p.combined).map((p) => ({
+    path: policyPath(p.slug),
+    title: COMBINED.title + ' | EVOutreach',
+    description: COMBINED.description,
+    element: () => <Navigate to={combinedHref(p.slug)} replace />,
   })),
 ]

@@ -19,19 +19,32 @@ function focusMain() {
   main.focus({ preventScroll: true })
 }
 
-// First-visit banner. It sits in the page flow above the header, so it never covers content.
+// First-visit banner, shown as a bar at the bottom of the screen. It appears only once the site
+// uses an optional service (SERVICES in services.js is not empty): until then there is nothing
+// to consent to, and Cookie Settings in the footer still opens the preferences panel.
 // Only a button press records a choice; scrolling or browsing does not.
 export function CookieBanner() {
   const { decided, acceptAll, rejectAll, openPanel } = useConsent()
   const ref = useRef(null)
-  if (decided) return null
+  const show = !decided && SERVICES.length > 0
+  // Reserve space at the bottom of the page so the bar never hides the end of the content.
+  useEffect(() => {
+    const el = ref.current
+    if (!show || !el) return
+    const fit = () => { document.body.style.paddingBottom = el.offsetHeight + 'px' }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => { ro.disconnect(); document.body.style.paddingBottom = '' }
+  }, [show])
+  if (!show) return null
   const choose = (fn) => () => {
     const hadFocus = ref.current && ref.current.contains(document.activeElement)
     fn()
     if (hadFocus) setTimeout(focusMain, 0)
   }
   return (
-    <section className="cc-banner band" aria-labelledby="cc-title" ref={ref}>
+    <section className="cc-banner" aria-labelledby="cc-title" ref={ref}>
       <div className="wrap cc-in">
         <div className="cc-text">
           <p className="cc-title" id="cc-title">{CONSENT_COPY.bannerTitle}</p>

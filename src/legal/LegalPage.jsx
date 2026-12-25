@@ -1,14 +1,14 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BRAND_LINE, DATE_PLACEHOLDERS, POLICY_DATES, TAKES_ONLINE_PAYMENTS } from './company'
-import { POLICIES, POLICY_BLOCKS, POLICY_MENTIONS, policyPath } from './policies'
+import { POLICIES, POLICY_BLOCKS, POLICY_MENTIONS, policyHref, policyPath } from './policies'
 
 const EMAIL = '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+'
 const SITE = 'https://www\\.evoutreach\\.com'
 
 // Renders a run of source text, turning email addresses into mailto links and mentions of
 // another policy into links to its page. The words themselves are never changed.
-function Rich({ text, slug }) {
+export function Rich({ text, slug }) {
   const mentions = POLICY_MENTIONS.filter(([, s]) => s !== slug)
   const names = mentions.map(([n]) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   const re = new RegExp('(' + [EMAIL, SITE, ...names].join('|') + ')', 'g')
@@ -19,7 +19,7 @@ function Rich({ text, slug }) {
     if (m.index > last) out.push(text.slice(last, m.index))
     const t = m[0]
     const mention = mentions.find(([n]) => n === t)
-    if (mention) out.push(<Link key={m.index} to={policyPath(mention[1])}>{t}</Link>)
+    if (mention) out.push(<Link key={m.index} to={policyHref(mention[1])}>{t}</Link>)
     else if (t.includes('@')) out.push(<a key={m.index} href={'mailto:' + t}>{t}</a>)
     else out.push(<a key={m.index} href={t}>{t}</a>)
     last = m.index + t.length
@@ -36,6 +36,22 @@ function scrollToSection(e, id) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   el.focus({ preventScroll: true })
+}
+
+export function PolicyDates({ slug }) {
+  const dates = POLICY_DATES[slug]
+  if (!dates) return null
+  return (
+    <p className="legal-dates">
+      Effective Date: {dates.effective || DATE_PLACEHOLDERS.effective}<br />
+      Last Updated: {dates.updated || DATE_PLACEHOLDERS.updated}
+    </p>
+  )
+}
+
+export function PaymentNotice({ slug }) {
+  if (slug !== 'cancellation-refund-policy' || TAKES_ONLINE_PAYMENTS) return null
+  return <p className="legal-notice" role="note">Not currently applicable – no online payment facility.</p>
 }
 
 const DESKTOP = '(min-width: 960px)'
@@ -65,10 +81,14 @@ function Toc({ items, path }) {
   )
 }
 
-function Block({ b, slug }) {
+// `level` is the heading level for the policy's own section headings (h2 on a policy's own page,
+// h3 inside the combined page); `idPrefix` keeps heading ids unique when policies share a page.
+export function Block({ b, slug, level = 2, idPrefix = '' }) {
   switch (b.type) {
-    case 'h':
-      return <h2 id={b.id} tabIndex={-1}>{b.text}</h2>
+    case 'h': {
+      const H = 'h' + level
+      return <H id={idPrefix + b.id} tabIndex={-1}>{b.text}</H>
+    }
     case 'ul':
       return <ul>{b.items.map((t, i) => <li key={i}><Rich text={t} slug={slug} /></li>)}</ul>
     case 'ol':
@@ -82,7 +102,6 @@ export default function LegalPage({ slug }) {
   const policy = POLICIES.find((p) => p.slug === slug)
   const blocks = POLICY_BLOCKS[slug]
   const path = policyPath(slug)
-  const dates = POLICY_DATES[slug]
   const headings = blocks.filter((b) => b.type === 'h')
   const hasToc = headings.some((h) => h.numbered)
   const related = POLICIES.filter((p) => p.group === policy.group && p.slug !== slug)
@@ -100,16 +119,9 @@ export default function LegalPage({ slug }) {
         <header className="legal-head">
           <h1>{policy.title}</h1>
           <p className="legal-brand">{BRAND_LINE}</p>
-          {dates && (
-            <p className="legal-dates">
-              Effective Date: {dates.effective || DATE_PLACEHOLDERS.effective}<br />
-              Last Updated: {dates.updated || DATE_PLACEHOLDERS.updated}
-            </p>
-          )}
+          <PolicyDates slug={slug} />
         </header>
-        {slug === 'cancellation-refund-policy' && !TAKES_ONLINE_PAYMENTS && (
-          <p className="legal-notice" role="note">Not currently applicable – no online payment facility.</p>
-        )}
+        <PaymentNotice slug={slug} />
         <div className={'legal-grid' + (hasToc ? '' : ' no-toc')}>
           {hasToc && <Toc items={headings} path={path} />}
           <article className="legal-body">
@@ -119,7 +131,7 @@ export default function LegalPage({ slug }) {
         <nav className="legal-related" aria-labelledby="related-title">
           <h2 id="related-title">{related.length ? 'More in ' + policy.group : 'Legal & Compliance'}</h2>
           <ul>
-            {related.map((p) => <li key={p.slug}><Link to={policyPath(p.slug)}>{p.title}</Link></li>)}
+            {related.map((p) => <li key={p.slug}><Link to={policyHref(p.slug)}>{p.title}</Link></li>)}
             <li><Link to="/legal">All legal &amp; compliance pages</Link></li>
           </ul>
         </nav>
