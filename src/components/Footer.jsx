@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { SOCIAL } from '../social'
 import logo_footer from '../assets/logo-footer.webp'
 import { COMPANY } from '../legal/company'
+import { POLICIES, policyPath } from '../legal/policies'
 import { useConsent } from '../consent/ConsentContext'
 
 export default function Footer() {
@@ -39,12 +40,11 @@ export default function Footer() {
             </div>
             <div>
               <h2>Legal</h2>
-              <ul>
+              <ul className="foot-legal">
                 <li><Link to="/legal">Legal &amp; Compliance</Link></li>
-                <li><Link to="/legal/privacy-policy">Privacy Policy</Link></li>
-                <li><Link to="/legal/terms-and-conditions">Terms &amp; Conditions</Link></li>
-                <li><Link to="/legal/cookie-policy">Cookie Policy</Link></li>
-                <li><Link to="/legal/grievance-redressal">Grievance Redressal</Link></li>
+                {POLICIES.map((p) => (
+                  <li key={p.slug}><Link to={policyPath(p.slug)}>{p.title}</Link></li>
+                ))}
                 <li><button type="button" className="link-btn" onClick={openPanel} aria-haspopup="dialog">Cookie Settings</button></li>
               </ul>
             </div>

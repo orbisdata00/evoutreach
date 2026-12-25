@@ -319,7 +319,8 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margi
 
 /* footer */
 footer{background:var(--band);color:var(--on-band);padding-block:56px 40px;border-top:1px solid var(--band-line)}
-.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(max-content,1fr));gap:32px}
+.foot{display:grid;grid-template-columns:minmax(0,1.1fr) auto auto minmax(0,1.5fr) auto;gap:32px}
+.foot-legal a,.foot-legal .link-btn{line-height:1.35;display:inline-block}
 .foot .logo-chip{width:150px;background:var(--chip);border-radius:16px;padding:10px;margin-bottom:16px}
 .foot .logo-chip img{display:block;width:100%;height:auto}
 .foot p{color:var(--on-band-muted);font-size:.9rem;max-width:42ch}
