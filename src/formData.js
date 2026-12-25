@@ -24,3 +24,18 @@ export const FORMS ={
       f:[['cat','Service category','sel',0,['EPC','Civil works','Electrical','Energy / solar','Operations & maintenance','Other']],['geo','States / cities','text'],
          ['lic','Licences / certifications','text'],['exp','Project experience','text',1],['cap','Capacity','text'],['ref','References','text'],['contact','Contact name and phone or email','text']]}
   }
+
+// Privacy wording shown on every enquiry form. Not from the policy document: needs approval.
+// Bump `version` whenever the wording changes; it is sent with each enquiry so the CRM records
+// which wording the person saw.
+export const FORM_NOTICES = {
+  version: '2026-12-draft-1',
+  privacy: 'We use the details you give here to respond to your enquiry and, where relevant, to assess the opportunity you describe. Please do not include passwords, card details or government ID numbers. For more, see our',
+  marketing: 'Optional: I would like to receive occasional updates about EVOutreach services and EV infrastructure opportunities. I can opt out at any time.',
+  // Property / site submission forms only.
+  shareNotice: 'If your site looks suitable, we may share the site details from this form (location, site type, area, access hours and photo links) and your name and contact details with prospective partners: charge point operators, investors, charger manufacturers and EPC or installation contractors. We share them only so those partners can assess the site for EV charging, and only the details they need for that. We will not share them with partners unless you tick the box below.',
+  share: 'Optional: I permit EVOutreach to share these site details and my contact details with prospective partners for this purpose.',
+}
+
+// Forms that submit a property or site and so need the partner-sharing notice and permission.
+export const SITE_SUBMISSION_FORMS = ['site']

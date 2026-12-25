@@ -1,9 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { IntentProvider } from './intent'
 import { ROUTES } from './pages/pages'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { ConsentProvider } from './consent/ConsentContext'
+import { CookieBanner, CookiePanel } from './consent/CookieConsent'
 
 const PAGE_DESCRIPTIONS = {
   '/': 'EVOutreach connects capital, infrastructure and mobility to identify, evaluate and develop better EV charging opportunities across India.',
@@ -31,11 +33,16 @@ function Shell() {
   const { pathname } = useLocation()
   const current = ROUTES.find((r) => r.path === pathname)
 
-  // New page: back to top and update the tab title and social metadata.
+  // New page: start at the top before the browser paints (no visible scroll, even with
+  // the stylesheet's smooth scrolling).
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname])
+
+  // Update the tab title and social metadata.
   useEffect(() => {
-    window.scrollTo(0, 0)
     const title = current?.title || 'EVOutreach'
-    const description = PAGE_DESCRIPTIONS[pathname] || PAGE_DESCRIPTIONS['/']
+    const description = current?.description || PAGE_DESCRIPTIONS[pathname] || PAGE_DESCRIPTIONS['/']
     document.title = title
     setMetaTag('name', 'description', description)
     setMetaTag('property', 'og:title', title)
@@ -45,14 +52,26 @@ function Shell() {
     setMetaTag('name', 'twitter:description', description)
   }, [pathname, current])
 
+  // Skip link: moves focus to the page's main content without touching the router's hash.
+  const skip = (e) => {
+    e.preventDefault()
+    const main = document.querySelector('main')
+    if (!main) return
+    main.setAttribute('tabindex', '-1')
+    main.focus()
+  }
+
   return (
     <>
+      <a className="skip-link" href={'#' + pathname} onClick={skip}>Skip to main content</a>
+      <CookieBanner />
       <Header />
       <Routes>
         {ROUTES.map(({ path, element: Page }) => <Route key={path} path={path} element={<Page />} />)}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
+      <CookiePanel />
     </>
   )
 }
@@ -60,9 +79,11 @@ function Shell() {
 export default function App() {
   return (
     <IntentProvider>
-      <HashRouter>
-        <Shell />
-      </HashRouter>
+      <ConsentProvider>
+        <HashRouter>
+          <Shell />
+        </HashRouter>
+      </ConsentProvider>
     </IntentProvider>
   )
 }

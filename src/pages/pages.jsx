@@ -11,6 +11,9 @@ import Insights from '../components/Insights'
 import Blogs from '../components/Blogs'
 import About from '../components/About'
 import Contact from '../components/Contact'
+import LegalHub from '../legal/LegalHub'
+import LegalPage from '../legal/LegalPage'
+import { POLICIES, policyPath } from '../legal/policies'
 
 // Each page is a <main id="top"> of the same section components used on the single page.
 const page = (...sections) => () => (
@@ -29,4 +32,12 @@ export const ROUTES = [
   { path: '/blogs', title: 'Blogs | EVOutreach', element: page(Blogs) },
   { path: '/about', title: 'About | EVOutreach', element: page(About) },
   { path: '/contact', title: 'Contact | EVOutreach', element: page(Contact) },
+  { path: '/legal', title: 'Legal & Compliance | EVOutreach', element: LegalHub,
+    description: 'Legal and compliance information for EVOutreach, a business brand of Auxilio Ventures Private Limited: privacy, terms, disclaimers and corporate details.' },
+  ...POLICIES.map((p) => ({
+    path: policyPath(p.slug),
+    title: p.title + ' | EVOutreach',
+    description: p.description,
+    element: () => <LegalPage slug={p.slug} />,
+  })),
 ]
