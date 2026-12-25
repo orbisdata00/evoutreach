@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { HUB_LINE } from './company'
-import { GROUPS, POLICIES, policyPath } from './policies'
+import { GROUPS, POLICIES, policyHref } from './policies'
 
 export default function LegalHub() {
   return (
@@ -24,7 +24,7 @@ export default function LegalHub() {
                 <h2 id={id}>{g}</h2>
                 <ul>
                   {POLICIES.filter((p) => p.group === g).map((p) => (
-                    <li key={p.slug}><Link to={policyPath(p.slug)}>{p.title}</Link></li>
+                    <li key={p.slug}><Link to={policyHref(p.slug)}>{p.title}</Link></li>
                   ))}
                 </ul>
               </section>

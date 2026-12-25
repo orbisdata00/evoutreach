@@ -24,25 +24,39 @@ export const POLICIES = [
     description: 'Conduct that is prohibited on the EVOutreach website and the steps the Company may take in response to suspected misuse.' },
   { no: '09', slug: 'intellectual-property-policy', title: 'Intellectual Property Policy', group: GROUPS[1],
     description: 'Ownership of EVOutreach branding and materials, permitted and restricted use, user-submitted content and how to raise an IP complaint.' },
-  { no: '04', slug: 'general-disclaimer', title: 'General Website Disclaimer', group: GROUPS[2],
+  { no: '04', slug: 'general-disclaimer', combined: true, navLabel: 'General', title: 'General Website Disclaimer', group: GROUPS[2],
     description: 'Information on the EVOutreach website is general and indicative, and is not legal, financial, engineering or regulatory advice.' },
-  { no: '05', slug: 'location-intelligence-disclaimer', title: 'Location Intelligence & Site Assessment Disclaimer', group: GROUPS[2],
+  { no: '05', slug: 'location-intelligence-disclaimer', combined: true, navLabel: 'Location Intelligence', title: 'Location Intelligence & Site Assessment Disclaimer', group: GROUPS[2],
     description: 'EVOutreach location scores, maps and site assessments are preliminary and are not title, engineering, utility or approval confirmations.' },
-  { no: '06', slug: 'investment-disclaimer', title: 'Investment & Financial Disclaimer', group: GROUPS[2],
+  { no: '06', slug: 'investment-disclaimer', combined: true, navLabel: 'Investment', title: 'Investment & Financial Disclaimer', group: GROUPS[2],
     description: 'Financial figures and projections on the EVOutreach website are indicative and are not investment advice or a guarantee of returns.' },
-  { no: '07', slug: 'infrastructure-regulatory-disclaimer', title: 'Infrastructure, Electrical & Regulatory Disclaimer', group: GROUPS[2],
+  { no: '07', slug: 'infrastructure-regulatory-disclaimer', combined: true, navLabel: 'Infrastructure', title: 'Infrastructure, Electrical & Regulatory Disclaimer', group: GROUPS[2],
     description: 'EVOutreach is not an electrical contractor, DISCOM, certifier or regulator; EV charging projects need their own permissions and approvals.' },
-  { no: '08', slug: 'third-party-partner-disclaimer', title: 'Third-Party Partner Disclaimer', group: GROUPS[2],
+  { no: '08', slug: 'third-party-partner-disclaimer', combined: true, navLabel: 'Third-Party Partners', title: 'Third-Party Partner Disclaimer', group: GROUPS[2],
     description: 'Partners introduced by EVOutreach are independent third parties; introductions are not endorsements or guaranteed transactions.' },
-  { no: '12', slug: 'cancellation-refund-policy', title: 'Cancellation, Refund & Paid Digital Services Policy', group: GROUPS[3],
+  { no: '12', slug: 'cancellation-refund-policy', combined: true, navLabel: 'Cancellation & Refunds', title: 'Cancellation, Refund & Paid Digital Services Policy', group: GROUPS[3],
     description: 'How cancellations and refunds would apply to any future EVOutreach paid digital services. Not currently applicable: no online payments.' },
-  { no: '13', slug: 'third-party-links-notice', title: 'Third-Party Links & External Services Notice', group: GROUPS[3],
+  { no: '13', slug: 'third-party-links-notice', combined: true, navLabel: 'External Links', title: 'Third-Party Links & External Services Notice', group: GROUPS[3],
     description: 'Links, embeds and services on the EVOutreach website that are operated by third parties are governed by their own terms and privacy notices.' },
-  { no: '14', slug: 'corporate-disclosure', title: 'Legal Entity & Corporate Disclosure', group: GROUPS[4],
+  { no: '14', slug: 'corporate-disclosure', combined: true, navLabel: 'Corporate Disclosure', title: 'Legal Entity & Corporate Disclosure', group: GROUPS[4],
     description: 'EVOutreach is a business brand of Auxilio Ventures Private Limited. CIN, registered office, legal and grievance contacts.' },
 ]
 
 export const policyPath = (slug) => '/legal/' + slug
+
+// Disclaimers, commercial notices and the corporate disclosure share one page, with a nav bar
+// that jumps to each section. Their old addresses redirect to the matching section.
+export const COMBINED = {
+  path: '/legal/disclaimers-and-notices',
+  title: 'Disclaimers & Notices',
+  description: 'EVOutreach website, location-intelligence, investment, infrastructure and partner disclaimers, refund and external-services notices, and corporate disclosure.',
+}
+export const combinedHref = (slug) => COMBINED.path + '?section=' + slug
+// Where a link to a policy should go: its own page, or its section of the combined page.
+export const policyHref = (slug) => {
+  const p = POLICIES.find((x) => x.slug === slug)
+  return p && p.combined ? combinedHref(slug) : policyPath(slug)
+}
 
 // Names other pages may use to mention a policy; such mentions become links to that policy.
 export const POLICY_MENTIONS = [
