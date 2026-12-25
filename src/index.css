@@ -130,7 +130,7 @@ nav.main a.btn-primary:hover{background:var(--green-ink)}
 .head-cta{padding:.7rem 1.1rem;font-size:.88rem;margin-left:8px;white-space:nowrap}
 .menu-btn{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--ink);cursor:pointer;place-items:center}
 .menu-btn svg{width:20px;height:20px}
-@media (max-width:1040px){
+@media (max-width:1240px){
   .menu-btn{display:grid}
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px max(16px,env(safe-area-inset-left,0px)) 18px;gap:2px;margin:0}
   nav.main.open{display:flex}
@@ -357,8 +357,8 @@ footer{background:var(--band);color:var(--on-band);padding-block:56px 40px;borde
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card.link{transition:none}}
 #root{display:contents}
 /* contact page: the contact block is the first section */
-.brand .brand-logo{display:block;height:78px;width:auto;margin:5px 0}
-@media (max-width:520px){.brand .brand-logo{height:62px;margin:3px 0}}
+.brand .brand-logo{display:block;height:60px;width:auto;margin:8px 0}
+@media (max-width:520px){.brand .brand-logo{height:48px;margin:6px 0}}
 .foot .social a{display:inline-flex;align-items:center;gap:10px}.foot .social svg{width:18px;height:18px;flex:none}
 #blogs{background:#FFFFFF}
 .blogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
