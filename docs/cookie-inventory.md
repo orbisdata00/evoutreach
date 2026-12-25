@@ -14,6 +14,10 @@ profile (production build).
 - **Outside requests on page load:** Google Fonts only (`fonts.googleapis.com`,
   `fonts.gstatic.com`).
 - **No analytics, advertising, tag-manager, pixel, map or video embed is in use.**
+- **Cookie banner:** hidden while no optional service is registered, because there is nothing to
+  consent to. It appears automatically (as a bar at the bottom of the screen) as soon as a service
+  is added to `src/consent/services.js`. Cookie Settings in the footer opens the preferences panel
+  at all times.
 
 ## Inventory
 
