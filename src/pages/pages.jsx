@@ -7,7 +7,6 @@ import Services from '../components/Services'
 import HowItWorks from '../components/HowItWorks'
 import UseCases from '../components/UseCases'
 import Trust from '../components/Trust'
-import Insights from '../components/Insights'
 import Blogs from '../components/Blogs'
 import About from '../components/About'
 import Contact from '../components/Contact'
@@ -30,10 +29,11 @@ export const ROUTES = [
   { path: '/solutions', title: 'Solutions | EVOutreach', element: page(Solutions, UseCases) },
   { path: '/services', title: 'Services | EVOutreach', element: page(Services) },
   { path: '/how-it-works', title: 'How it works | EVOutreach', element: page(HowItWorks, Trust) },
-  { path: '/insights', title: 'Insights | EVOutreach', element: page(Insights) },
   { path: '/blogs', title: 'Blogs | EVOutreach', element: page(Blogs) },
   { path: '/about', title: 'About | EVOutreach', element: page(About) },
-  { path: '/contact', title: 'Contact | EVOutreach', element: page(Contact) },
+  { path: '/submit-location', title: 'Submit a Location | EVOutreach', element: page(Contact) },
+  // The old Contact page address now opens the enquiry form page.
+  { path: '/contact', title: 'Submit a Location | EVOutreach', element: () => <Navigate to="/submit-location" replace /> },
   { path: '/legal', title: 'Legal & Compliance | EVOutreach', element: LegalHub,
     description: 'Legal and compliance information for EVOutreach, a business brand of Auxilio Ventures Private Limited: privacy, terms, disclaimers and corporate details.' },
   ...POLICIES.filter((p) => !p.combined).map((p) => ({

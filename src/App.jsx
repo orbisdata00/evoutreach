@@ -13,10 +13,9 @@ const PAGE_DESCRIPTIONS = {
   '/solutions': 'Explore EVOutreach solutions for EV charging location, infrastructure development and ecosystem growth.',
   '/services': 'EVOutreach services for market entry, sales enablement, partnerships and EV infrastructure growth.',
   '/how-it-works': 'Learn how EVOutreach identifies opportunities, coordinates stakeholders and enables EV infrastructure deployment.',
-  '/insights': 'Explore market insights and perspectives on EV charging, mobility infrastructure and clean energy growth.',
   '/blogs': 'Read EVOutreach articles on EV charging infrastructure, location intelligence, growth partnerships and investment opportunities.',
   '/about': 'Learn about EVOutreach, an independent growth and aggregation partner for the EV mobility ecosystem.',
-  '/contact': 'Contact EVOutreach to submit a location or explore EV charging, infrastructure and partnership opportunities.'
+  '/submit-location': 'Submit a location or send an enquiry to EVOutreach about EV charging sites, infrastructure, investment and partnership opportunities.'
 }
 
 function setMetaTag(attribute, key, content) {
