@@ -14,7 +14,7 @@ export default function Footer() {
           <div className="foot">
             <div>
               <div className="logo-chip">
-                <img src={logo_footer} alt="EVOutreach. Clean energy. Electric future." width="150" height="157" />
+                <img src={logo_footer} alt="EVOutreach. Clean energy. Electric future." width="112" height="115" />
               </div>
               <p>Connecting Capital. Infrastructure. Mobility. The growth, aggregation and location intelligence partner for India's electric mobility ecosystem.</p>
             </div>
@@ -30,16 +30,8 @@ export default function Footer() {
             <div>
               <h2>Company</h2>
               <ul>
-                <li><Link to="/insights">Insights</Link></li>
                 <li><Link to="/blogs">Blogs</Link></li>
                 <li><Link to="/about">About</Link></li>
-                <li><Link to="/contact">Contact</Link></li>
-                <li>
-                  <a className="call-icon" href="tel:+919711151358" aria-label="Call EVOutreach" title="Call EVOutreach">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" /></svg>
-                  </a>
-                </li>
-                <li><a className="mono nowrap" href="mailto:evoutreach.tbo@gmail.com" style={{ fontSize: ".85rem" }}>evoutreach.tbo@gmail.com</a></li>
               </ul>
             </div>
             <div>
@@ -53,17 +45,24 @@ export default function Footer() {
                 <li><button type="button" className="link-btn" onClick={openPanel} aria-haspopup="dialog">Cookie Settings</button></li>
               </ul>
             </div>
-            <div>
+            <div className="foot-connect">
               <h2>Follow us</h2>
               <ul className="social">
                 {SOCIAL.map((x) => (
                   <li key={x.name}>
                     <a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={'EVOutreach on ' + x.name}>
-                      <svg viewBox="0 0 24 24" aria-hidden="true" fill={x.stroke ? 'none' : 'currentColor'} stroke={x.stroke ? 'currentColor' : 'none'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={x.path} /></svg>
+                      {x.img
+                        ? <img src={x.img} alt="" width="18" height="18" />
+                        : <svg viewBox="0 0 24 24" aria-hidden="true" fill={x.stroke ? 'none' : 'currentColor'} stroke={x.stroke ? 'currentColor' : 'none'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={x.path} /></svg>}
                       {x.name}
                     </a>
                   </li>
                 ))}
+              </ul>
+              <h2>Contact</h2>
+              <ul>
+                <li>Email: <a className="nowrap" href="mailto:evoutreach.tbo@gmail.com">evoutreach.tbo@gmail.com</a></li>
+                <li>Phone: <a className="nowrap" href="tel:+919711151358">+91 9711151358</a></li>
               </ul>
             </div>
           </div>

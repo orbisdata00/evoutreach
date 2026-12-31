@@ -17,7 +17,7 @@ export default function Hero() {
                 <Link className="btn btn-primary" to="/location-for-ev-charger">Explore Location for EV Charger <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
   <path d="M3 8h10M9 4l4 4-4 4" />
 </svg></Link>
-                <Link className="btn btn-ghost" to="/contact" data-intent="invest" onClick={() => setIntent("invest")}>Partner with EVOutreach</Link>
+                <Link className="btn btn-ghost" to="/submit-location" data-intent="invest" onClick={() => setIntent("invest")}>Partner with EVOutreach</Link>
               </div>
               <p className="hero-meta">Connecting Capital. Infrastructure. Mobility.</p>
             </div>

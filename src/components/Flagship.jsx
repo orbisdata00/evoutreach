@@ -114,8 +114,8 @@ export default function Flagship() {
           <div className="flag-cta on-band">
             <p>The ambition: move beyond a charger map to an investment-grade location intelligence workflow.</p>
             <div className="cta-row">
-              <Link className="btn btn-primary" to="/contact" data-intent="site" onClick={() => setIntent("site")}>Submit a location</Link>
-              <Link className="btn btn-ghost" to="/contact" data-intent="find" onClick={() => setIntent("find")}>Request early access</Link>
+              <Link className="btn btn-primary" to="/submit-location" data-intent="site" onClick={() => setIntent("site")}>Submit a location</Link>
+              <Link className="btn btn-ghost" to="/submit-location" data-intent="find" onClick={() => setIntent("find")}>Request early access</Link>
             </div>
           </div>
         </section>
